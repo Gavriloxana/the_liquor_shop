@@ -1,0 +1,742 @@
+{
+	"info": {
+		"_postman_id": "liquor-shop-backend-2024",
+		"name": "Liquor Shop Backend API",
+		"description": "Collection สำหรับทดสอบ backend ร้านเหล้า พร้อมข้อมูลจริง",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/health",
+					"protocol": "http",
+					"host": [
+						"172.29.60.204"
+					],
+					"port": "4000",
+					"path": [
+						"health"
+					]
+				},
+				"description": "ตรวจสอบว่าเซิร์ฟเวอร์ทำงานอยู่หรือไม่"
+			},
+			"response": []
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register - Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"สมชาย ใจดี\",\n  \"email\": \"somchai@example.com\",\n  \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "สมัครสมาชิกลูกค้า"
+					},
+					"response": []
+				},
+				{
+					"name": "Register - Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"แอดมิน ร้านเหล้า\",\n  \"email\": \"admin@liquorshop.com\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "สมัครสมาชิกแอดมิน (ต้องไปแก้ role ใน MongoDB เป็น 'admin' หลัง register)"
+					},
+					"response": []
+				},
+				{
+					"name": "Login - Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"somchai@example.com\",\n  \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "ล็อกอินลูกค้า"
+					},
+					"response": []
+				},
+				{
+					"name": "Login - Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@liquorshop.com\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "ล็อกอินแอดมิน"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customer_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:4000/api/auth/me",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						},
+						"description": "ดูข้อมูลโปรไฟล์ตัวเอง"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customer_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "สมชาย ใจดี (อัปเดตแล้ว)",
+									"type": "text"
+								},
+								{
+									"key": "avatar",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/auth/me",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						},
+						"description": "อัปเดตโปรไฟล์ + อัปโหลดรูป"
+					},
+					"response": []
+				}
+			],
+			"description": "API สำหรับ Authentication"
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "List Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/products",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "ดูรายการสินค้าทั้งหมด"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/products?search=leo&category=beer",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "leo"
+								},
+								{
+									"key": "category",
+									"value": "beer"
+								}
+							]
+						},
+						"description": "ค้นหาสินค้า"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:4000/api/products/{{product_id}}",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products",
+								"{{product_id}}"
+							]
+						},
+						"description": "ดูรายละเอียดสินค้า"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product - Leo Beer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "ลีโอ เบียร์ 620ml",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "เบียร์ลากเกอร์ไทย 620ml รสชาติสดใส ดื่มง่าย",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "59",
+									"type": "text"
+								},
+								{
+									"key": "stock",
+									"value": "200",
+									"type": "text"
+								},
+								{
+									"key": "alcoholPercentage",
+									"value": "5",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "beer",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/products",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "สร้างสินค้า - ลีโอ เบียร์"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product - Chang Classic",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "ช้าง คลาสสิก 620ml",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "เบียร์ลากเกอร์ไทย 620ml รสชาติเข้มข้น",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "55",
+									"type": "text"
+								},
+								{
+									"key": "stock",
+									"value": "150",
+									"type": "text"
+								},
+								{
+									"key": "alcoholPercentage",
+									"value": "5.2",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "beer",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/products",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "สร้างสินค้า - ช้าง คลาสสิก"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product - Johnnie Walker",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "จอห์นนี่ วอล์คเกอร์ เรด เลเบล 750ml",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "วิสกี้สก็อต 750ml รสชาติกลมกล่อม",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "850",
+									"type": "text"
+								},
+								{
+									"key": "stock",
+									"value": "50",
+									"type": "text"
+								},
+								{
+									"key": "alcoholPercentage",
+									"value": "40",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "whisky",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/products",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "สร้างสินค้า - จอห์นนี่ วอล์คเกอร์"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Product - Sangsom",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "แสงโสม 750ml",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "เหล้าขาวไทย 750ml รสชาติกลมกล่อม",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "320",
+									"type": "text"
+								},
+								{
+									"key": "stock",
+									"value": "100",
+									"type": "text"
+								},
+								{
+									"key": "alcoholPercentage",
+									"value": "40",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "rum",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/products",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "สร้างสินค้า - แสงโสม"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "price",
+									"value": "65",
+									"type": "text"
+								},
+								{
+									"key": "stock",
+									"value": "180",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/products/{{product_id}}",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products",
+								"{{product_id}}"
+							]
+						},
+						"description": "แก้ไขสินค้า"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:4000/api/products/{{product_id}}",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"products",
+								"{{product_id}}"
+							]
+						},
+						"description": "ลบสินค้า"
+					},
+					"response": []
+				}
+			],
+			"description": "API สำหรับจัดการสินค้า"
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customer_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"items\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2\n    },\n    {\n      \"productId\": \"{{product_id_2}}\",\n      \"quantity\": 1\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:4000/api/orders",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "สร้างออเดอร์ใหม่"
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customer_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:4000/api/orders/me",
+							"protocol": "http",
+							"host": [
+								"172.29.60.204"
+							],
+							"port": "4000",
+							"path": [
+								"api",
+								"orders",
+								"me"
+							]
+						},
+						"description": "ดูออเดอร์ของตัวเอง"
+					},
+					"response": []
+				}
+			],
+			"description": "API สำหรับจัดการออเดอร์"
+		}
+	],
+	"variable": [
+		{
+			"key": "customer_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "product_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "product_id_2",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+

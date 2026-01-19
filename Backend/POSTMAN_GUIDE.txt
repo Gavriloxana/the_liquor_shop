@@ -1,0 +1,74 @@
+คู่มือการใช้งาน Postman สำหรับ Liquor Shop Backend Project
+=========================================================
+
+1. เตรียมไฟล์ที่ต้องใช้
+-----------------------
+ในโฟลเดอร์โปรเจคนี้ คุณจะพบไฟล์:
+- Liquor_Shop_Backend.postman_collection.json (ไฟล์สำหรับ Import เข้า Postman)
+- test_images/ (โฟลเดอร์เก็บรูปภาพตัวอย่างสำหรับทดสอบอัปโหลด)
+
+2. วิธี Import เข้า Postman
+---------------------------
+1. เปิดโปรแกรม Postman
+2. กดปุ่ม "Import" (มุมซ้ายบน)
+3. ลากไฟล์ "Liquor_Shop_Backend.postman_collection.json" ใส่ลงไป
+4. คุณจะเห็น Collection ชื่อ "Liquor Shop Backend API" ปรากฏขึ้นมาทางซ้ายมือ
+
+3. การตั้งค่าตัวแปร (Variables)
+-------------------------------
+เพื่อให้ไม่ต้องก๊อปปี้ Token ไปมาเองบ่อยๆ ให้ทำดังนี้:
+1. คลิกที่ชื่อ Collection "Liquor Shop Backend API"
+2. ไปที่แท็บ "Variables"
+3. สังเกตว่ามีตัวแปรชื่อ:
+   - customer_token
+   - admin_token
+   - product_id
+4. กด Save (ปุ่มรูปแผ่นดิสก์มุมขวาบน)
+
+4. ขั้นตอนการทดสอบ (Walkthrough)
+--------------------------------
+
+[Step 1] ตรวจสอบระบบ (Health Check)
+- ไปที่โฟลเดอร์: Health Check
+- กด Send
+- ต้องได้สถานะ: 200 OK
+
+[Step 2] สมัครสมาชิกและตั้งค่า Admin
+1. ไปที่ Auth -> Register - Admin
+2. กด Send (สมัครสำเร็จจะได้ Token กลับมา)
+3. **สำคัญมาก!**: ปกติสมัครใหม่จะเป็นแค่มนุษย์ธรรมดา (Customer)
+   - ให้เปิด Terminal (CMD) ในโฟลเดอร์โปรเจค
+   - พิมพ์คำสั่ง: node scripts/setAdminRole.js
+   - สคริปต์จะเปลี่ยนสิทธิ์ให้เป็น Admin อัตโนมัติ
+
+[Step 3] ล็อกอิน Admin
+1. ไปที่ Auth -> Login - Admin
+2. กด Send
+3. ก๊อปปี้ "token" ยาวๆ ที่ได้มา (ไม่เอาฟันหนู)
+4. เอาไปใส่ใน Variables ช่อง "admin_token" (ช่อง Current Value) -> กด Save
+
+[Step 4] สร้างสินค้า (Create Product)
+1. ไปที่ Products -> Create Product - Leo Beer
+2. ดูที่แท็บ "Body"
+3. ตรง Key ชื่อ "image":
+   - ให้เอาเมาส์ชี้ แล้วเลือกเปลี่ยนจาก Text เป็น "File"
+   - กด "Select File" แล้วเลือกรูปในโฟลเดอร์ "test_images/leo_beer.jpg" ที่เตรียมไว้ให้
+4. กด Send
+5. ถ้าสำเร็จจะได้ Product ID กลับมา (เช่น _id: 64f...)
+6. เอา ID นี้ไปใส่ใน Variables ช่อง "product_id" -> กด Save
+
+[Step 5] สมัครสมาชิกและซื้อของ (Customer Flow)
+1. ไปที่ Auth -> Register - Customer (กด Send)
+2. ไปที่ Auth -> Login - Customer (กด Send)
+3. ก๊อปปี้ Token ของลูกค้า ไปใส่ใน Variables ช่อง "customer_token" -> กด Save
+4. ไปที่ Orders -> Create Order
+   - ตรวจสอบใน Body ว่า productId ตรงกับที่เราเพิ่งสร้างไหม (ถ้าใช้ตัวแปร {{product_id}} ก็ไม่ต้องแก้)
+   - กด Send เพื่อสั่งซื้อ
+
+5. คำแนะนำเพิ่มเติม
+-------------------
+- ถ้าขึ้น "No token provided": แปลว่าลืมใส่ Token ใน Variables หรือลืมกด Save
+- ถ้าขึ้น "Admin permission required": แปลว่าลืมรันสคริปต์ node scripts/setAdminRole.js
+- รูปภาพ: ต้องเลือกไฟล์ทุกครั้งที่กด Send ใหม่ (Postman จะไม่จำไฟล์เพื่อความปลอดภัย)
+
+เสร็จสิ้นขั้นตอนการใช้งานครับ!
